@@ -1,3 +1,5 @@
+from typing import Optional
+
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 
@@ -9,7 +11,7 @@ class Chunker:
             separators=["\n\n", "\n", ". ", " ", ""],
         )
 
-    def split(self, text: str, metadata: dict | None = None) -> list[dict]:
+    def split(self, text: str, metadata: Optional[dict] = None) -> list[dict]:
         """Split text into chunks with metadata."""
         chunks = self.splitter.split_text(text)
         return [
